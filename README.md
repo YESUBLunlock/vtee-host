@@ -2,8 +2,9 @@
 
 **English** | [简体中文](README_ZH.md) | [Русский](README_RU.md)
 
-> **Disclaimer**
-> This project and its prebuilt module zip are provided **as-is**, with **no guarantee** that they will work on your device, kernel, or ROM. KeyMint HAL versions, vendor ELF layouts, SELinux policies, and StrongBox setups differ across devices. Full source code is included so you can edit and rebuild it yourself.
+> [!IMPORTANT]
+> **Not guaranteed to work out of the box on your device or ROM. Full source code is provided so you can modify and rebuild it yourself.**
+> (KeyMint HAL versions, vendor ELF layouts, SELinux policies, and StrongBox setups vary by device.)
 
 ---
 
