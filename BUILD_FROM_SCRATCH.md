@@ -1,6 +1,6 @@
 # vTEE Host Branch (`host-os`)
 
-Host-OS fork of `gunyah_vtee`. Moves the Virtual TEE signer out of the Gunyah EL2 Protected VM (`crosvm` + `microdroid_kernel` + `AF_VSOCK`) into a standalone hardened Host-OS daemon (`vtee_hostd`) speaking the exact same binary protocol (`VTEE_PROTO_VER=8`) over a Linux abstract `AF_UNIX` socket (`@km_ipc_svc`) guarded by `SO_PEERCRED`.
+Host-OS fork of `gunyah_vtee`. Moves the attestation signer out of the Gunyah EL2 VM (`crosvm` + `microdroid_kernel` + `AF_VSOCK`) into a normal Host-OS root daemon (`vtee_hostd`) speaking the same binary protocol (`VTEE_PROTO_VER=8`) over a Linux abstract `AF_UNIX` socket (`@km_ipc_svc`) with `SO_PEERCRED` checks. (Note: no VM or TEE isolation in this branch — CA keys live in regular root daemon memory.)
 
 ## Key Differences vs `main` (EL2 Gunyah Branch)
 

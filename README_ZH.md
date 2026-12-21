@@ -11,6 +11,8 @@
 
 `vtee-host` 是 `gunyah-vtee` 拆出来的 Host-OS 分支。它不再起 Gunyah EL2 虚拟机（不要 `crosvm`、`microdroid_kernel` 和 `AF_VSOCK`），直接把签发程序 `vtee_hostd` 作为一个普通 root 后台进程跑在 Host OS 里，用 Linux 抽象命名空间 `AF_UNIX` 套接字（`@km_ipc_svc`）和厂商 HAL 通信。
 
+> **关于命名**：这里只是沿用了上游 `gunyah-vtee` 的 `vtee` 协议与命名前缀，**并不是**真正的 TEE 或虚拟机。本分支没有虚拟机隔离，CA 私钥就放在普通 root 守护进程 `vtee_hostd` 的内存里，仅靠 `SO_PEERCRED` 和 `PR_SET_DUMPABLE=0` 做基础防护。如果需要虚拟机侧的隔离，请看 EL2 分支 [gunyah-vtee](https://github.com/YESUBLunlock/gunyah-vtee)。
+
 和 EL2 版的主要区别：
 - **不再依赖 AVF / Gunyah / KVM / `crosvm`**：只要是 ARM64 Android 12–16 且用 AIDL KeyMint HAL 的机器（高通、天玑、猎户座、Tensor 等）都有机会跑通。
 - **沿用同样的 HAL 拦截方式**：依然在厂商 KeyMint / RKP / Soter HAL 进程内通过 `libvtee_hal_shim.so` 拦截（不用 `ptrace`，不用 Zygisk，不改 `keystore2`，shim 本身不依赖 `libcrypto`）。

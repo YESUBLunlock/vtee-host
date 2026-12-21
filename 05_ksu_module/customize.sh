@@ -11,7 +11,7 @@ case "$_arch" in
     *) abort "Unsupported architecture: $_arch (requires arm64/aarch64)" ;;
 esac
 
-ui_print "- Installing vTEE Host (Host-OS AF_UNIX Virtual TEE)"
+ui_print "- Installing vtee-host (Host-OS KeyMint HAL Shim)"
 
 chmod 0755 "$MODPATH/bin/"* "$MODPATH/"*.sh 2>/dev/null || true
 chmod 0644 "$MODPATH/lib64/"*.so* "$MODPATH/shim/"*.so 2>/dev/null || true

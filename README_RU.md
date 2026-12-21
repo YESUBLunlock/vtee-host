@@ -11,6 +11,8 @@
 
 `vtee-host` — это Host-OS ветка `gunyah-vtee`. Вместо запуска ВМ Gunyah EL2 (`crosvm` + `microdroid_kernel` + `AF_VSOCK`) служба подписи (`vtee_hostd`) работает как обычный root-демон в основной ОС и принимает запросы от vendor HAL через абстрактный сокет Linux `AF_UNIX` (`@km_ipc_svc`).
 
+> **О названии**: префикс `vtee` сохранён для совместимости с протоколом и скриптами `gunyah-vtee`, но это **не** настоящий TEE и не виртуальная машина. В этой ветке нет ВМ или аппаратной изоляции: приватный ключ CA хранится в обычной памяти root-демона `vtee_hostd` с базовой защитой через `SO_PEERCRED` и `PR_SET_DUMPABLE=0`. Если нужна изоляция на уровне ВМ EL2, используйте [gunyah-vtee](https://github.com/YESUBLunlock/gunyah-vtee).
+
 Основные отличия от EL2-ветки:
 - **Без AVF / Gunyah / KVM / `crosvm`**: подходит для большего числа ARM64-устройств с Android 12–16 и AIDL KeyMint HAL (Qualcomm, MediaTek, Exynos, Tensor и др.).
 - **Тот же перехват в HAL**: перехват по-прежнему происходит внутри процесса vendor KeyMint / RKP / Soter HAL через `libvtee_hal_shim.so` (без `ptrace`, без Zygisk, без правки `keystore2`, без `libcrypto` внутри shim).

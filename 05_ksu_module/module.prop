@@ -1,6 +1,6 @@
 id=vtee_host
-name=vTEE Host (Zero-Ptrace KeyMint HAL Shim)
+name=vtee-host (KeyMint HAL Shim)
 version=v1.0-host
 versionCode=100
 author=local
-description=Host-OS Virtual TEE daemon (AF_UNIX + SO_PEERCRED) + dynamic KeyMint/RKP/Soter NDK ELF shim. Works without AVF, Gunyah, KVM, or crosvm.
+description=Host-OS KeyMint attestation signer daemon (AF_UNIX + SO_PEERCRED) + dynamic KeyMint/RKP/Soter NDK ELF shim. No AVF/VM required.

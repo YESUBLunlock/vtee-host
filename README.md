@@ -11,6 +11,8 @@
 
 `vtee-host` is the Host-OS branch of `gunyah-vtee`. Instead of booting a Gunyah EL2 VM (`crosvm` + `microdroid_kernel` + `AF_VSOCK`), it runs the attestation signer (`vtee_hostd`) as a normal root daemon in Host OS listening on a Linux abstract `AF_UNIX` socket (`@km_ipc_svc`).
 
+> **Note on naming**: It keeps the `vtee` prefix from `gunyah-vtee` for protocol/script compatibility, but it is **not** a TEE or VM. There is no VM or hardware isolation here — the CA private key sits in regular root daemon memory (`vtee_hostd`), with basic `SO_PEERCRED` UID filtering and `PR_SET_DUMPABLE=0`. If you want VM separation from Host OS userspace, use [gunyah-vtee](https://github.com/YESUBLunlock/gunyah-vtee).
+
 Main differences from the EL2 branch:
 - **No AVF / Gunyah / KVM / `crosvm` needed**: Can work on more ARM64 Android 12–16 devices that use an AIDL KeyMint HAL (Qualcomm, MediaTek, Exynos, Tensor, etc.).
 - **Same HAL shim approach**: Still hooks inside the vendor KeyMint / RKP / Soter HAL process via `libvtee_hal_shim.so` (no `ptrace`, no Zygisk, no `keystore2` injection, no `libcrypto` inside the shim).
