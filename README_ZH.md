@@ -144,3 +144,9 @@ $CTL set-auto-renew 1 2                               # 剩余 <= 2 天自动续
   ```
 - **少见机型遇到 SELinux 拒绝**：看 `dmesg | grep -i avc | grep -iE 'keymint|strongbox|unix_stream_socket'`，把报错的源域加到 `/data/adb/modules/vtee_host/sepolicy.rule` 后重启。
 - **恢复**：在 Root 管理器禁用或卸载 `vtee_host` 重启即可，不会永久改动 `/vendor` 分区。
+
+---
+
+## 开源协议
+
+本项目采用 [Apache License 2.0](LICENSE)（详见 [NOTICE](NOTICE)），允许二改与分发，需保留原作者署名并标明改动处。`02_rkpvb2_lkm/` 下的可选内核模块源码遵循 GPL。

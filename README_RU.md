@@ -144,3 +144,9 @@ $CTL set-auto-renew 1 2                               # Автопродлени
   ```
 - **Отказы SELinux на нестандартном HAL**: посмотрите `dmesg | grep -i avc | grep -iE 'keymint|strongbox|unix_stream_socket'`, допишите указанный домен в `/data/adb/modules/vtee_host/sepolicy.rule` и перезагрузитесь.
 - **Откат**: отключите или удалите `vtee_host` в root-менеджере и перезагрузитесь; оригиналы в `/vendor` не изменяются.
+
+---
+
+## Лицензия
+
+Проект распространяется под лицензией [Apache License 2.0](LICENSE) (см. [NOTICE](NOTICE)) — допускаются изменения и распространение с указанием автора и внесённых правок. Опциональный модуль ядра в `02_rkpvb2_lkm/` — GPL.

@@ -144,3 +144,9 @@ $CTL set-auto-renew 1 2                               # Auto-renew when <= 2 day
   ```
 - **SELinux issues on uncommon OEM HALs**: Check `dmesg | grep -i avc | grep -iE 'keymint|strongbox|unix_stream_socket'`, append the reported domain to `/data/adb/modules/vtee_host/sepolicy.rule`, and reboot.
 - **Recovery**: Disable or uninstall `vtee_host` in your root manager and reboot. Stock `/vendor` files are untouched.
+
+---
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE) (see [NOTICE](NOTICE)). Optional kernel module sources under `02_rkpvb2_lkm/` are GPL.
