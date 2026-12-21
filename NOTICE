@@ -2,6 +2,6 @@ vtee-host
 Source: https://github.com/YESUBLunlock/vtee-host
 Upstream (EL2 edition): https://github.com/YESUBLunlock/gunyah-vtee
 
-Licensed under the Apache License, Version 2.0 (the "License").
-When redistributing or modifying this software, retain this NOTICE referencing the source repositories above and state significant changes made to the files.
+Licensed under the Mozilla Public License, Version 2.0 (MPL-2.0).
+Modifications to existing Covered Software files must be made available under MPL-2.0 when distributed, and the source repository references above must be retained.
 Note: Optional Linux kernel module sources under 02_rkpvb2_lkm/ are licensed under GPL.
