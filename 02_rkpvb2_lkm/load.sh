@@ -1,9 +1,12 @@
-#!/data/adb/ksu/bin/busybox sh
-export PATH="/system/bin:/vendor/bin:/data/adb/ksu/bin:$PATH"
-MOD="/data/adb/modules/gunyah_vtee"
-RDIR="$MOD/rkpvb2"
-STATE="/data/adb/gunyah_vtee"
+#!/system/bin/sh
+export PATH="/data/adb/ksu/bin:/data/adb/magisk:/data/adb/ap/bin:/system/bin:/vendor/bin:$PATH"
+RDIR=$(cd "$(dirname "$0")" && pwd)
+MOD=$(dirname "$RDIR")
+MOD_NAME=$(basename "$MOD")
+STATE="/data/adb/$MOD_NAME"
 TS="/data/adb/tricky_store"
+PROV_SOCK=""
+[ "$MOD_NAME" = "vtee_host" ] && PROV_SOCK="--sock km_ipc_svc"
 LOG="$STATE/rkpvb2_boot.log"
 GUARD="$STATE/rkpvb2_guard"
 RES="$STATE/rkpvb2_last_result"
@@ -95,16 +98,20 @@ if grep -q "^rkpvb2 " /proc/modules 2>/dev/null; then
   # Sync EL2 gunyah_vtee RKP patchlist only AFTER rkpvb2 v3 is loaded
   _v=0
   while [ $_v -lt 40 ]; do
-    if "$MOD/bin/vtee_client" ping 10 5000 2>/dev/null | grep -q "config_ready=1"; then
+    if [ "$MOD_NAME" = "vtee_host" ]; then
+      if "$MOD/bin/vtee_client" ping --sock km_ipc_svc 2>/dev/null | grep -q "config_ready=1"; then
+        break
+      fi
+    elif "$MOD/bin/vtee_client" ping 10 5000 2>/dev/null | grep -q "config_ready=1"; then
       break
     fi
     sleep 0.25
     _v=$((_v + 1))
   done
   if [ -s "$APPS_FILE" ]; then
-    "$MOD/bin/vtee_provision" --only-patchlist "$APPS_FILE" >>"$LOG" 2>&1 || log "WARN: failed to set EL2 patchlist"
+    "$MOD/bin/vtee_provision" $PROV_SOCK --only-patchlist "$APPS_FILE" >>"$LOG" 2>&1 || log "WARN: failed to set patchlist"
   else
-    "$MOD/bin/vtee_provision" --only-clear-patchlist >>"$LOG" 2>&1 || true
+    "$MOD/bin/vtee_provision" $PROV_SOCK --only-clear-patchlist >>"$LOG" 2>&1 || true
   fi
 
   echo "loaded" > "$RES"
@@ -116,7 +123,7 @@ if grep -q "^rkpvb2 " /proc/modules 2>/dev/null; then
   fi
   exit 0
 else
-  "$MOD/bin/vtee_provision" --only-clear-patchlist >/dev/null 2>&1 || true
+  "$MOD/bin/vtee_provision" $PROV_SOCK --only-clear-patchlist >/dev/null 2>&1 || true
   echo "load-failed" > "$RES"
   rm -f "$GUARD"
   log "NOT_LOADED"
