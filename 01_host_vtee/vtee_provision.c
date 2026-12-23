@@ -549,7 +549,9 @@ int main(int argc, char **argv) {
         } else if (strcmp(argv[i], "--strongbox-subca") == 0) {
             strongbox_subca = 1u;
         } else if (strcmp(argv[i], "--rkp-passthrough") == 0) {
-            rkp_passthrough = 1u;
+            rkp_passthrough |= VTEE_RKP_FLAG_PASSTHROUGH;
+        } else if (strcmp(argv[i], "--sb-passthrough") == 0) {
+            rkp_passthrough |= VTEE_RKP_FLAG_SB_PASSTHROUGH;
         } else if (strcmp(argv[i], "--hide-strongbox") == 0) {
             hide_strongbox = 1u;
         } else if (strcmp(argv[i], "--sock") == 0 && i + 1 < argc) {
@@ -557,7 +559,7 @@ int main(int argc, char **argv) {
         } else if ((strcmp(argv[i], "--cid") == 0 || strcmp(argv[i], "--port") == 0) && i + 1 < argc) {
             ++i; /* ignored in host-os branch */
         } else {
-            fprintf(stderr, "Usage: %s [--keybox path] [--strongbox-keybox path] [--allowlist path] [--rkp-patchlist path|--clear-patchlist|--only-patchlist path|--only-clear-patchlist] [--print-rkp-sig path] [--boot-key path] [--boot-hash path|--boot-hash-hex hex] [--patch path] [--os-version 160000] [--strongbox-subca] [--rkp-passthrough] [--hide-strongbox] [--sock name]\n", argv[0]);
+            fprintf(stderr, "Usage: %s [--keybox path] [--strongbox-keybox path] [--allowlist path] [--rkp-patchlist path|--clear-patchlist|--only-patchlist path|--only-clear-patchlist] [--print-rkp-sig path] [--boot-key path] [--boot-hash path|--boot-hash-hex hex] [--patch path] [--os-version 160000] [--strongbox-subca] [--rkp-passthrough] [--sb-passthrough] [--hide-strongbox] [--sock name]\n", argv[0]);
             return 2;
         }
     }
